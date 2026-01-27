@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Privaatsusseadete kontroll</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        .kast {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+        }
+        .tulemus {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="kast">
+    <h2>Privaatsusseadete meeldetuletaja</h2>
+
+    <label>Veebilehe või äpi nimi:</label><br>
+    <input type="text" id="teenus" placeholder="nt FantoomÄpp"><br><br>
+
+    <p>Märgi, mida oled juba kontrollinud:</p>
+
+    <input type="checkbox" id="andmed"> Andmete jagamine keelatud<br>
+    <input type="checkbox" id="asukoht"> Asukohajagamine keelatud<br>
+    <input type="checkbox" id="reklaam"> Isikupärastatud reklaamid keelatud<br>
+    <input type="checkbox" id="teavitused"> Liigsed teavitused keelatud<br>
+
+    <button onclick="kontrolli()">Kontrolli privaatsust</button>
+
+    <div class="tulemus" id="tulemus"></div>
+</div>
+
+<script>
+function kontrolli() {
+    let loendur = 0;
+    if (document.getElementById("andmed").checked) loendur++;
+    if (document.getElementById("asukoht").checked) loendur++;
+    if (document.getElementById("reklaam").checked) loendur++;
+    if (document.getElementById("teavitused").checked) loendur++;
+
+    let tulemus = document.getElementById("tulemus");
+
+    if (loendur >= 3) {
+        tulemus.innerHTML = "✅ Sinu privaatsusseaded on üsna turvalised.";
+        tulemus.style.color = "green";
+    } else {
+        tulemus.innerHTML = "⚠️ Soovitus: vaata privaatsusseaded uuesti üle.";
+        tulemus.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
